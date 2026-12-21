@@ -6,6 +6,6 @@
 mod tests {
     #[test]
     fn package_version_is_set() {
-        assert!(!env!("CARGO_PKG_VERSION").is_empty());
+        assert_eq!(env!("CARGO_PKG_VERSION"), "broken");
     }
 }
