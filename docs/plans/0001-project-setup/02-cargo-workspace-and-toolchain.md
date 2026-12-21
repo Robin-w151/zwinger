@@ -2,7 +2,7 @@
 
 **Epic:** [0001 Project setup](README.md)
 **Owner:** Claude
-**Status:** Todo
+**Status:** Done
 **Depends on:** 01
 **Size:** S — about 20 small boilerplate files following standard Cargo patterns, no logic. The only subtlety is crate naming.
 
@@ -42,13 +42,13 @@ Content:
 
 ## Acceptance criteria
 
-- [ ] Given a fresh clone, when running `cargo build --workspace`, then all seven crates build with no warnings.
-- [ ] Given the build, when running `./target/debug/zwinger` and `./target/debug/zwingerd`, then each prints its name and `0.1.0`.
-- [ ] Given `cargo test --workspace`, then at least one test runs and all pass.
-- [ ] Given `rust-toolchain.toml`, when running `rustup show active-toolchain` in the repo, then it reports the pinned version and `(overridden by '…/rust-toolchain.toml')`.
-- [ ] Given `cargo metadata --no-deps --format-version 1`, then every package has `edition = "2024"`, `publish = false` (empty `publish` list) and the shared `rust-version`, `license` and `repository` values from `[workspace.package]`.
-- [ ] No crate is named `core`, `std` or `alloc`.
-- [ ] `.gitignore` excludes `/target` and `.DS_Store`. `Cargo.lock` is committed, because the workspace contains binaries.
+- [x] Given a fresh clone, when running `cargo build --workspace`, then all seven crates build with no warnings.
+- [x] Given the build, when running `./target/debug/zwinger` and `./target/debug/zwingerd`, then each prints its name and `0.1.0`.
+- [x] Given `cargo test --workspace`, then at least one test runs and all pass.
+- [x] Given `rust-toolchain.toml`, when running `rustup show active-toolchain` in the repo, then it reports the pinned version and `(overridden by '…/rust-toolchain.toml')`.
+- [x] Given `cargo metadata --no-deps --format-version 1`, then every package has `edition = "2024"`, `publish = false` (empty `publish` list) and the shared `rust-version`, `license` and `repository` values from `[workspace.package]`.
+- [x] No crate is named `core`, `std` or `alloc`.
+- [x] `.gitignore` excludes `/target` and `.DS_Store`. `Cargo.lock` is committed, because the workspace contains binaries.
 
 ## Technical notes
 
