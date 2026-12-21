@@ -1,0 +1,5 @@
+# CI runs these same aliases. Warnings become errors here, not through RUSTFLAGS,
+# which would invalidate incremental builds between commands.
+[alias]
+lint = "clippy --workspace --all-targets --all-features -- -D warnings"
+fmt-check = "fmt --all --check"

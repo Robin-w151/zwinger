@@ -1,0 +1,4 @@
+# Stable options only: nightly-only ones print warnings on the pinned toolchain.
+edition = "2024"
+style_edition = "2024"
+newline_style = "Unix"
