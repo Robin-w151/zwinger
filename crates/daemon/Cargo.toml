@@ -1,0 +1,16 @@
+[package]
+name = "zwingerd"
+description = "IPC server, supervisor and collectors"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "zwingerd"
+path = "src/main.rs"
+
+[lints]
+workspace = true

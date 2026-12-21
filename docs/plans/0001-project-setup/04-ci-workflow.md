@@ -2,7 +2,7 @@
 
 **Epic:** [0001 Project setup](README.md)
 **Owner:** Claude
-**Status:** Todo
+**Status:** In progress
 **Depends on:** 03
 **Size:** S — one workflow file using well-known actions. Small uncertainty about the first-run cache behaviour.
 
@@ -29,7 +29,7 @@ Add `.github/workflows/ci.yml` with five jobs with short, **stable names**, beca
   - `deny`: install with `taiki-e/install-action@v2` (`tool: cargo-deny`), then `cargo deny check`. Not `EmbarkStudios/cargo-deny-action`: it is a Docker action, which would bind the job to Linux forever and hide the installed version.
 - **Env:** `CARGO_TERM_COLOR: always`, `RUST_BACKTRACE: 1`, `CARGO_INCREMENTAL: 0` (CI builds from scratch, so incremental only costs time).
 - **Action pinning:** `actions/checkout@v4` or newer, and the others, by major tag. Note in a comment that pinning by commit SHA (with Dependabot updates) is a later option.
-- Add `.github/dependabot.yml` for `github-actions` (weekly) and `cargo` (weekly, grouped), so action and dependency updates arrive as PRs that go through the same checks. Optional but cheap. Keep it only if you agree in review.
+- Add `.github/dependabot.yml` for `github-actions` (monthly) and `cargo` (monthly, grouped), so action and dependency updates arrive as PRs that go through the same checks. Optional but cheap. Keep it only if you agree in review.
 
 ## Acceptance criteria
 

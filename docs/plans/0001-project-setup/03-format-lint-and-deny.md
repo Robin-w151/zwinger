@@ -2,7 +2,7 @@
 
 **Epic:** [0001 Project setup](README.md)
 **Owner:** Claude
-**Status:** Todo
+**Status:** Done
 **Depends on:** 02
 **Size:** S — four config files and an alias. Small uncertainty in choosing a licence allowlist that later GPUI dependencies won't immediately break.
 
@@ -44,14 +44,14 @@ With no external dependencies yet, `cargo deny check` passes trivially. That is 
 
 ## Acceptance criteria
 
-- [ ] Given a clean checkout, when running `cargo fmt-check`, `cargo lint` and `cargo deny check`, then all three exit 0.
-- [ ] Given a deliberately misformatted line (e.g. `fn  main( ){}`), when running `cargo fmt-check`, then it exits non-zero and shows the diff.
-- [ ] Given an unused variable added to any crate, when running `cargo lint`, then it exits non-zero (`-D warnings` turns the rustc warning into an error).
-- [ ] Given a `.unwrap()` added to non-test code, when running `cargo lint`, then it fails. In a `#[test]` it passes.
-- [ ] Given a temporary dependency with a licence not on the allowlist (any GPL-3.0-only crate from crates.io, picked at implementation time), when running `cargo deny check licenses`, then it fails. Remove it again before committing.
-- [ ] Given a temporary git dependency, when running `cargo deny check sources`, then it fails. Remove it again.
-- [ ] Given a temporary dependency on a crate version with a RUSTSEC advisory (pick one from <https://rustsec.org/advisories/> at implementation time), when running `cargo deny check advisories`, then it fails. Remove it again.
-- [ ] `cargo deny check` runs without config warnings (no deprecated keys).
+- [x] Given a clean checkout, when running `cargo fmt-check`, `cargo lint` and `cargo deny check`, then all three exit 0.
+- [x] Given a deliberately misformatted line (e.g. `fn  main( ){}`), when running `cargo fmt-check`, then it exits non-zero and shows the diff.
+- [x] Given an unused variable added to any crate, when running `cargo lint`, then it exits non-zero (`-D warnings` turns the rustc warning into an error).
+- [x] Given a `.unwrap()` added to non-test code, when running `cargo lint`, then it fails. In a `#[test]` it passes.
+- [x] Given a temporary dependency with a licence not on the allowlist (any GPL-3.0-only crate from crates.io, picked at implementation time), when running `cargo deny check licenses`, then it fails. Remove it again before committing.
+- [x] Given a temporary git dependency, when running `cargo deny check sources`, then it fails. Remove it again.
+- [x] Given a temporary dependency on a crate version with a RUSTSEC advisory (pick one from <https://rustsec.org/advisories/> at implementation time), when running `cargo deny check advisories`, then it fails. Remove it again.
+- [x] `cargo deny check` runs without config warnings (no deprecated keys).
 
 ## Technical notes
 
@@ -60,6 +60,8 @@ With no external dependencies yet, `cargo deny check` passes trivially. That is 
 - Docs: cargo-deny config <https://embarkstudios.github.io/cargo-deny/checks/cfg.html>; workspace lints <https://doc.rust-lang.org/cargo/reference/workspaces.html#the-lints-table>.
 - If `MPL-2.0` or another allowlist entry turns out unnecessary for the eventual stack, removing it later is cheap. Starting with an allowlist that fails on the first GPUI PR would be noisy, so keep the list as above.
 - Fix whatever the new lints flag in the placeholder code from story 02.
+- `deny.toml` also sets `unused-allowed-license = "allow"`. Without it, cargo-deny warns about every allowlist entry no dependency uses yet.
+- Gates seen failing with cargo-deny 0.22.3: licences with `phasm-core` (GPL-3.0-only), sources with `serde_json` from git, advisories with `time@=0.1.43` (RUSTSEC-2020-0071).
 - Commit as `chore: add rustfmt, clippy and cargo-deny configuration`.
 
 ## Testing

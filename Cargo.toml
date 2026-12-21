@@ -1,0 +1,30 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100" # match rust-toolchain.toml
+license = "MIT"
+repository = "https://github.com/Robin-w151/zwinger"
+publish = false
+
+[workspace.dependencies]
+# Filled from F1 on; internal crates are added here as path dependencies.
+
+[workspace.lints.rust]
+missing_debug_implementations = "warn"
+# unsafe_code is deliberately not forbidden: F6 needs libproc FFI.
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+dbg_macro = "warn"
+expect_used = "warn"
+todo = "warn"
+unwrap_used = "warn"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"

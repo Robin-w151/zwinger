@@ -2,7 +2,7 @@
 
 **Epic:** [0001 Project setup](README.md)
 **Owner:** Human
-**Status:** In progress
+**Status:** Done
 **Depends on:** –
 **Size:** S — a handful of `gh` and `git` commands, including a one-time SSH signing setup. Visibility (public) and licence (MIT) are already decided.
 
@@ -131,10 +131,10 @@ gh repo view --json name,visibility,defaultBranchRef,squashMergeAllowed,mergeCom
 
 ## Acceptance criteria
 
-- [ ] Given the local repo, when running `git log origin/main`, then it shows the initial commit with `docs/`.
-- [ ] Given `gh api repos/<YOU>/zwinger/commits/main`, then `commit.verification.verified` is `true`.
-- [ ] Given the GitHub repo, when viewing its settings, then only squash merge is allowed and head branches are deleted on merge.
-- [ ] Given `gh repo view --json visibility`, then it reports `PUBLIC`.
+- [x] Given the local repo, when running `git log origin/main`, then it shows the initial commit with `docs/`.
+- [x] Given `gh api repos/<YOU>/zwinger/commits/main`, then `commit.verification.verified` is `true`.
+- [x] Given the GitHub repo, when viewing its settings, then only squash merge is allowed and head branches are deleted on merge.
+- [x] Given `gh repo view --json visibility`, then it reports `PUBLIC`.
 
 ## Technical notes
 
