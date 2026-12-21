@@ -69,7 +69,7 @@ Alternatives considered:
 | 01  | [Create GitHub repo and initial commit](01-create-github-repo.md)         | Human  | S    | –          | Done        |
 | 02  | [Cargo workspace and toolchain](02-cargo-workspace-and-toolchain.md)      | Claude | S    | 01         | Done        |
 | 03  | [Format, lint and dependency checks](03-format-lint-and-deny.md)          | Claude | S    | 02         | Done        |
-| 04  | [CI workflow on macOS arm64](04-ci-workflow.md)                           | Claude | S    | 03         | Todo        |
+| 04  | [CI workflow on macOS arm64](04-ci-workflow.md)                           | Claude | S    | 03         | In progress |
 | 05  | [README, licence and agent instructions](05-readme-licence-agent-docs.md) | Claude | S    | 03         | Todo        |
 | 06  | [Branch rules on main](06-branch-rules-on-main.md)                        | Human  | S    | 01         | Todo        |
 | 07  | [Final review and test](07-final-review-and-test.md)                      | Human  | S    | 04, 05, 06 | Todo        |

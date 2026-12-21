@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# A new push to a pull request cancels the old run. Runs on main are never cancelled.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: 1
+  CARGO_INCREMENTAL: 0
+
+# Actions are pinned by major tag. Pinning by commit SHA, kept current by
+# Dependabot, is a later option.
+#
+# `rustup toolchain install` without arguments installs what rust-toolchain.toml
+# pins, so the version is not repeated here.
+#
+# AGENTS.md and the plans refer to the job names, so keep them stable.
+jobs:
+  fmt:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - name: Show runner
+        run: sw_vers && uname -m
+      - uses: actions/checkout@v7
+      - name: Install toolchain
+        run: rustup toolchain install && rustc -Vv
+      - run: cargo fmt-check
+
+  clippy:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - name: Show runner
+        run: sw_vers && uname -m
+      - uses: actions/checkout@v7
+      - name: Install toolchain
+        run: rustup toolchain install && rustc -Vv
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo lint
+
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - name: Show runner
+        run: sw_vers && uname -m
+      - uses: actions/checkout@v7
+      - name: Install toolchain
+        run: rustup toolchain install && rustc -Vv
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test --workspace --all-targets --locked
+      - name: Doc tests
+        run: cargo test --workspace --doc --locked
+
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - name: Show runner
+        run: sw_vers && uname -m
+      - uses: actions/checkout@v7
+      - name: Install toolchain
+        run: rustup toolchain install && rustc -Vv
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --workspace --release --locked
+
+  # Only reads Cargo.lock and metadata; deny.toml restricts the graph to macOS arm64.
+  deny:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install toolchain
+        run: rustup toolchain install && rustc -Vv
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-deny
+      - run: cargo deny check
